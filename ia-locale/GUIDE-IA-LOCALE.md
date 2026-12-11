@@ -2,6 +2,26 @@
 
 *Vérifié le 11/12/2026. Les noms de modèles et tailles de fichiers viennent directement de Hugging Face.*
 
+## Configuration retenue pour l'Acer Aspire Go 15
+
+L'Aspire Go 15 n'a pas de carte graphique dédiée : le modèle tourne sur le processeur, et c'est la **RAM** qui décide de sa taille.
+
+**Installation en un double-clic : `INSTALLER-TOUT.bat`.** Le script mesure le PC, puis installe tout seul :
+
+| Brique | Ce qui est installé | Pourquoi ce choix |
+|---|---|---|
+| Moteur | **Ollama**, installé ou mis à jour | le standard, sans fenêtre à remplir |
+| Modèle, RAM < 14 Go | DeepSeek-V4-Pro-Qwen3.5-**4B** heretic (2,8 Go) | le seul qui reste fluide avec 8 Go |
+| Modèle, RAM 14 à 28 Go | Qwen3.8-**9B** heretic (5,8 Go) + le 4B | plus malin, et le 4B pour aller vite |
+| Modèle, RAM ≥ 28 Go | gemma-4-**26B-A4B** heretic (16,8 Go) + le 4B | 26B au total mais seulement 4B actifs : puissant et supportable sans carte graphique |
+| Interface | **AnythingLLM** | documents + recherche web, sans Docker |
+| Encyclopédie | **Kiwix** + Wikipédia FR | version sans images (12,9 Go), ou version résumée (5,7 Go) si la place manque |
+| Accès | raccourcis sur le Bureau | « IA debridee », « IA debridee rapide », « Wikipedia hors ligne » |
+
+**Écartés volontairement :** Heretic (il faut une vraie carte graphique ; les modèles ci-dessus sont déjà passés par Heretic), Open WebUI (Docker est trop lourd pour ce PC), CanIRun.ai et ModelScope (inutiles ici).
+
+**La seule étape à la main :** au premier lancement d'AnythingLLM, choisir le fournisseur « Ollama » puis le modèle installé.
+
 ## Étape 1 : diagnostic (2 min, ne touche à rien)
 
 1. Copie le dossier `ia-locale` sur l'Acer.
